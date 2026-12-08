@@ -27,6 +27,7 @@ def option_session(symbol: str, now: datetime | None = None) -> tuple[str, str |
     """Build safe NYC 0DTE session query bounds; never ask for latest 15 min."""
     if not OCC.fullmatch(symbol):
         raise ValueError("Expected SPY OCC contract format, such as SPY261105C00736000")
+    # The six digits immediately after SPY encode the contract expiration date.
     expiry = datetime.strptime(symbol[3:9], "%y%m%d").date()
     n = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     if expiry > n.astimezone(NY).date():
