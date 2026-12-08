@@ -101,6 +101,7 @@ def run_readonly_chart_probe(api: AlpacaPaper, symbol: str, now: datetime | None
             print(f"  EMPTY {label}: HTTP 200, no bars for this contract")
         except urllib.error.HTTPError as e:
             print(f"  HTTP {e.code} {label}: {clean_error_message(e.read(4096))}")
+            # Trying another bar interval cannot resolve authentication or entitlement failures.
             if e.code in (401, 403, 429):
                 print("  STOP: Authentication, entitlement, or rate limiting requires attention.")
                 return False
