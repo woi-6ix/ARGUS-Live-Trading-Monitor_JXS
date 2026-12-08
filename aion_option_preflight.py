@@ -129,6 +129,7 @@ def main() -> int:
         ("Dashboard 8501", "http://127.0.0.1:8501/health"),
     ):
         code, data = local_get(url)
+        # A GET rejection is expected for the POST-only webhook; health endpoints should return 200.
         ok = (code == 405 if "Webhook" in label else code == 200)
         print(f"  {'PASS' if ok else 'CHECK'} {label}: HTTP {code if code is not None else 'offline'}")
         if label.startswith("KAIROS") and data:
