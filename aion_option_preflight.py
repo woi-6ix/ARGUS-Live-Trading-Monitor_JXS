@@ -52,6 +52,7 @@ def clean_error_message(raw: bytes) -> str:
         message = None
     if not isinstance(message, str):
         return "No safe API error message available"
+    # Remove URLs and credential-like identifiers before displaying API errors.
     message = re.sub(r"https?://\S+", "[URL REDACTED]", message)
     message = re.sub(r"(?i)(?:AK|PK)[A-Z0-9]{10,}", "[TOKEN REDACTED]", message)
     message = re.sub(r"(?i)(?:secret|api[_ -]?key|token|authorization)\s*[:=]\s*\S+", "[CREDENTIAL REDACTED]", message)
