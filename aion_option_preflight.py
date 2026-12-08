@@ -35,6 +35,7 @@ def option_session(symbol: str, now: datetime | None = None) -> tuple[str, str |
     start = datetime.combine(expiry, time(9, 30), NY).astimezone(timezone.utc)
     close = datetime.combine(expiry, time(16, 0), NY).astimezone(timezone.utc)
     latest_entitled = n - timedelta(minutes=20)  # conservatively outside free-plan 15-min restriction
+    # Limit the query to both the exchange session and the historical-data entitlement.
     capped = min(close, latest_entitled)
     if capped <= start:
         raise ValueError("Historical options data not available until at least 20 minutes after opening")
