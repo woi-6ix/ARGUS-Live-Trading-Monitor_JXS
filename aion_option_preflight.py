@@ -45,6 +45,7 @@ def option_session(symbol: str, now: datetime | None = None) -> tuple[str, str |
 def clean_error_message(raw: bytes) -> str:
     """Only show a short, redacted Alpaca error message, never response headers."""
     try:
+        # Bound the amount of error content inspected before redaction.
         decoded = json.loads(raw[:4096])
         message = decoded.get("message") if isinstance(decoded, dict) else None
     except (ValueError, UnicodeDecodeError):
