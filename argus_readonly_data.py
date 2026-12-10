@@ -223,6 +223,7 @@ def backtests(limit: int = 10):
     for item in data[:max(1, min(int(limit), 20))]:
         if not isinstance(item, dict):
             continue
+        # Return only allowlisted scalar metadata, excluding nested backtest payloads.
         keys = ("id", "label", "algorithm", "symbol", "timeframe",
                 "source", "created_at", "trades", "total_pnl", "win_rate")
         result.append({key: item[key] for key in keys if key in item and
