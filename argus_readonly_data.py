@@ -126,6 +126,7 @@ def health():
     # Supervisor and worker heartbeat freshness are evaluated separately.
     sup_fresh = supervisor_age is not None and supervisor_age <= FRESHNESS_SECONDS
     hb_fresh = heartbeat_age is not None and heartbeat_age <= FRESHNESS_SECONDS
+    # The local kill switch overrides the stored armed flag in the health summary.
     effective_armed = cfg.get("armed") == "true" and not kill
     sup_mode = str(supervisor.get("mode", "UNKNOWN"))
     worker_pid = supervisor.get("worker_pid") if sup_fresh and sup_mode == "RUNNING" else None
