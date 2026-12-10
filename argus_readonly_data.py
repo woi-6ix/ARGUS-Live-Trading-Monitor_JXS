@@ -71,6 +71,7 @@ def read_rows(filename, sql, params=(), limit=MAX_ROWS):
 def read_local_json(filename):
     path = ROOT / filename
     try:
+        # Reject oversized status files before decoding their contents.
         if not path.is_file() or path.stat().st_size > 16_384:
             return {}
         value = json.loads(path.read_text(encoding="utf-8"))
