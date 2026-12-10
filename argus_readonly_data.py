@@ -89,6 +89,7 @@ def check_get(port, path, expected=(200,)):
     )
     try:
         with urlopen(req, timeout=3) as response:
+            # Read one byte beyond the cap to distinguish an oversized body from an exact fit.
             raw = response.read(MAX_HTTP_BYTES + 1)
             if len(raw) > MAX_HTTP_BYTES:
                 return {"ok": False, "reason": "Response too large"}
