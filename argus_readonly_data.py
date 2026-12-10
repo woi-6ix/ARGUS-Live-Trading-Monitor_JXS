@@ -40,6 +40,7 @@ def age_seconds(timestamp):
         return None
     try:
         value = datetime.fromisoformat(str(timestamp).replace("Z", "+00:00"))
+        # Reject ambiguous naive timestamps rather than assuming a local timezone.
         if value.tzinfo is None:
             return None
         return max(0, round((utc_now() - value.astimezone(timezone.utc)).total_seconds(), 1))
