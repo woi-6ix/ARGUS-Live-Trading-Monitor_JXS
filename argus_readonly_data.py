@@ -123,6 +123,7 @@ def health():
     supervisor = read_local_json(SUPERVISOR_FILE)
     supervisor_age = age_seconds(supervisor.get("updated_at"))
     heartbeat_age = age_seconds(cfg.get("last_heartbeat"))
+    # Supervisor and worker heartbeat freshness are evaluated separately.
     sup_fresh = supervisor_age is not None and supervisor_age <= FRESHNESS_SECONDS
     hb_fresh = heartbeat_age is not None and heartbeat_age <= FRESHNESS_SECONDS
     effective_armed = cfg.get("armed") == "true" and not kill
