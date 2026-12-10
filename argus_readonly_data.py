@@ -61,6 +61,7 @@ def read_rows(filename, sql, params=(), limit=MAX_ROWS):
         with closing(sqlite3.connect(uri, uri=True, timeout=2)) as db:
             db.row_factory = sqlite3.Row
             db.execute("PRAGMA query_only=ON")
+            # Clamp the bound LIMIT parameter even when the caller requests more rows.
             rows = db.execute(sql, (*params, max(1, min(int(limit), MAX_ROWS)))).fetchall()
         return {"available": True, "rows": [dict(x) for x in rows]}
     except (sqlite3.Error, OSError, ValueError):
