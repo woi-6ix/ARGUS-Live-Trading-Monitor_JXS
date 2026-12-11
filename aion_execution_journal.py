@@ -67,6 +67,7 @@ def record_fill(*, fill_id: str, filled_at: str, option_symbol: str, mode: str,
         raise ValueError("Fill must have a valid unique ID and source")
     ensure_db(db_path)
     with connect(db_path) as con:
+        # The fill ID primary key makes a repeated insert a no-op.
         cur = con.execute("""INSERT OR IGNORE INTO option_fills
         (fill_id, filled_at, strategy, symbol, option_symbol, mode, action, contracts, fill_price, fees_usd, source, broker_order_id)
         VALUES (?, ?, 'KAIROS_V5', 'SPY', ?, ?, ?, ?, ?, ?, ?, ?)""",
