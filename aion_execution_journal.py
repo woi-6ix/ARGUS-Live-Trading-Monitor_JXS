@@ -104,6 +104,7 @@ def summarize_fills(fills: list[dict[str, Any]]) -> dict[str, Any]:
         price = float(fill["fill_price"])
         fees = float(fill["fees_usd"])
         if fill["action"] == "BUY_TO_OPEN":
+            # Allocate entry fees per contract so partial closes recognize a proportional share.
             lots.append({"qty": qty, "price": price, "entry_fee_each": fees / qty})
         else:
             remaining = qty
