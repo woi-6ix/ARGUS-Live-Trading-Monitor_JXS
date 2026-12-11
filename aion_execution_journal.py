@@ -111,6 +111,7 @@ def summarize_fills(fills: list[dict[str, Any]]) -> dict[str, Any]:
             while remaining and lots:
                 lot = lots[0]
                 matched = min(remaining, int(lot["qty"]))
+                # Convert option premium differences to dollars using the 100-share multiplier.
                 realized[mode] += matched * (price - lot["price"]) * 100 - matched * (lot["entry_fee_each"] + fees / qty)
                 lot["qty"] -= matched
                 remaining -= matched
