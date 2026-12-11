@@ -97,6 +97,7 @@ def summarize_fills(fills: list[dict[str, Any]]) -> dict[str, Any]:
     # At equal timestamps, process opening fills before closing fills, then sort by ID.
     for fill in sorted(fills, key=lambda x: (x["filled_at"], 0 if x["action"]=="BUY_TO_OPEN" else 1, x["fill_id"])):
         mode = fill["mode"]
+        # Separate inventory by trading mode and contract so unrelated lots never offset.
         key = (mode, fill["option_symbol"])
         lots = inventory.setdefault(key, [])
         qty = int(fill["contracts"])
