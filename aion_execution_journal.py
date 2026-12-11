@@ -24,6 +24,7 @@ def connect(db_path: Path = DEFAULT_DB) -> sqlite3.Connection:
 
 def ensure_db(db_path: Path = DEFAULT_DB) -> None:
     with connect(db_path) as con:
+        # WAL allows journal readers to coexist with a writer without blocking ordinary reads.
         con.execute("PRAGMA journal_mode=WAL")
         con.execute("""CREATE TABLE IF NOT EXISTS option_fills (
             fill_id TEXT PRIMARY KEY,
