@@ -117,6 +117,7 @@ def summarize_fills(fills: list[dict[str, Any]]) -> dict[str, Any]:
                 remaining -= matched
                 if lot["qty"] == 0:
                     lots.pop(0)
+            # Unmatched closes lack an observed opening lot; do not fabricate a cost basis.
             if remaining:
                 unmatched_exit += remaining
             closings[mode] += 1
