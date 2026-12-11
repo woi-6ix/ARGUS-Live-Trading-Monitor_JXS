@@ -53,6 +53,7 @@ def record_fill(*, fill_id: str, filled_at: str, option_symbol: str, mode: str,
     timestamp = datetime.fromisoformat(filled_at.replace("Z", "+00:00"))
     if timestamp.tzinfo is None:
         raise ValueError("filled_at must include timezone")
+    # Store fill times in a common timezone for chronological journal ordering.
     timestamp = timestamp.astimezone(timezone.utc).isoformat()
     option_symbol = option_symbol.upper().replace("SPY ", "SPY   ") if option_symbol.startswith("SPY ") and len(option_symbol) == 19 else option_symbol.upper()
     if not OCC_PATTERN.fullmatch(option_symbol) or not option_symbol.startswith("SPY   "):
