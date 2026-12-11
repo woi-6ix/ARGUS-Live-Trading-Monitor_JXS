@@ -60,6 +60,7 @@ def record_fill(*, fill_id: str, filled_at: str, option_symbol: str, mode: str,
         raise ValueError("Only OCC-formatted SPY option symbols are allowed")
     if mode not in {"PAPER", "LIVE"} or action not in {"BUY_TO_OPEN", "SELL_TO_CLOSE"}:
         raise ValueError("Unsupported fill mode or action")
+    # Booleans are excluded explicitly because Python treats them as integers.
     if not isinstance(contracts, int) or isinstance(contracts, bool) or contracts <= 0 or not 0 < float(fill_price) < 1_000_000 or not 0 <= float(fees_usd) < 1_000_000:
         raise ValueError("Invalid quantity, fill premium or fees")
     if not fill_id or len(fill_id) > 128 or not source or len(source) > 100:
