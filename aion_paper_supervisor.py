@@ -74,6 +74,7 @@ def _lock_one_byte(path: Path):
         if sys.platform == 'win32':
             import msvcrt
             handle.seek(0)
+            # Ensure the Windows lock has a byte to lock even for a new lock file.
             if not handle.read(1):
                 handle.seek(0)
                 handle.write(b'0')
