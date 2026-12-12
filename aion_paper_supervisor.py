@@ -212,6 +212,7 @@ def run_loop(*, sleep=time.sleep, spawn=spawn_worker, max_ticks: int | None = No
                     external_generation = state['generation']
                     write_status('EXTERNAL_WORKER', reason='Manual worker holds execution lock; no automatic takeover',
                                  last_exit=previous_exit, state=state)
+                # The same arming generation cannot authorize takeover after a manual worker exits.
                 elif external_generation == state['generation']:
                     write_status('WAITING_OPERATOR', reason='Manual worker stopped; Pause/Resume to hand off to supervisor',
                                  last_exit=previous_exit, state=state)
