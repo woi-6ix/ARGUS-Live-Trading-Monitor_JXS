@@ -134,6 +134,7 @@ def write_status(mode: str, *, child_pid: int | None = None, reason: str = '',
     }
     temp = STATUS.with_name(STATUS.name + f'.{os.getpid()}.tmp')
     temp.write_text(json.dumps(payload, separators=(',', ':')), encoding='utf-8')
+    # Publish a complete status snapshot in one replacement rather than exposing partial JSON.
     os.replace(temp, STATUS)
 
 
