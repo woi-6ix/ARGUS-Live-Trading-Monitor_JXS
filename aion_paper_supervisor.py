@@ -52,6 +52,7 @@ def read_arm_state() -> dict:
                 values = {str(k): str(v) for k, v in db.execute(
                     "SELECT name, value FROM cfg WHERE name IN ('armed','armed_at','paper_account_id')")}
         except (sqlite3.Error, OSError):
+            # An unreadable arming database leaves the supervisor unarmed by default.
             values = {}
     return {
         'armed': values.get('armed') == 'true',
