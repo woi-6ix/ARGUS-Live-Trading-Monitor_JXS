@@ -240,6 +240,7 @@ def cli() -> None:
             payload = json.loads(STATUS.read_text(encoding='utf-8'))
         except (OSError, ValueError):
             payload = {'mode': 'NOT_INSTALLED_OR_OFFLINE'}
+        # Read the current durable arm state separately from the last published supervisor snapshot.
         payload['saved_bot_state'] = read_arm_state()
         print(json.dumps(payload, indent=2))
     else:
