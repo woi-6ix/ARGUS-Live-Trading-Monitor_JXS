@@ -78,6 +78,7 @@ def record_fill(*, fill_id: str, filled_at: str, option_symbol: str, mode: str,
 def read_fills(db_path: Path = DEFAULT_DB, limit: int = 300) -> list[dict[str, Any]]:
     ensure_db(db_path)
     with connect(db_path) as con:
+        # The newest fills are retained first; older opening lots may fall outside the display window.
         rows = con.execute("""SELECT fill_id, filled_at, strategy, symbol, option_symbol, mode, action,
                 contracts, fill_price, fees_usd, source, broker_order_id
                 FROM option_fills ORDER BY filled_at DESC, fill_id DESC LIMIT ?""", (min(500, max(1, limit)),)).fetchall()
