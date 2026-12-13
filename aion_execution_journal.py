@@ -122,6 +122,7 @@ def summarize_fills(fills: list[dict[str, Any]]) -> dict[str, Any]:
             # Unmatched closes lack an observed opening lot; do not fabricate a cost basis.
             if remaining:
                 unmatched_exit += remaining
+            # Count closing fill records, not matched contracts or completed round trips.
             closings[mode] += 1
     open_contracts = {m: sum(int(lot["qty"]) for (mode, _), lots in inventory.items() if mode == m for lot in lots) for m in ("PAPER", "LIVE")}
     return {"realized_pnl_usd": {mode: round(realized[mode], 2) for mode in realized},
