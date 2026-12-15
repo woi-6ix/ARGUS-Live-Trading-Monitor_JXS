@@ -59,6 +59,7 @@ def clean_error_message(raw: bytes) -> str:
     message = re.sub(r"(?i)(?:AK|PK)[A-Z0-9]{10,}", "[TOKEN REDACTED]", message)
     message = re.sub(r"(?i)(?:secret|api[_ -]?key|token|authorization)\s*[:=]\s*\S+", "[CREDENTIAL REDACTED]", message)
     message = re.sub(r"\b[0-9a-fA-F]{25,}\b", "[ID REDACTED]", message)
+    # Collapse whitespace after truncation so displayed errors remain single-line.
     return " ".join(message[:180].split())
 
 
