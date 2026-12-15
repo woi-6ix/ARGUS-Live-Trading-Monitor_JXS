@@ -30,6 +30,7 @@ def option_session(symbol: str, now: datetime | None = None) -> tuple[str, str |
     # The six digits immediately after SPY encode the contract expiration date.
     expiry = datetime.strptime(symbol[3:9], "%y%m%d").date()
     n = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    # Compare expiration against the exchange-local date rather than the UTC date.
     if expiry > n.astimezone(NY).date():
         raise ValueError("Contract expires in the future; historical chart not yet available")
     start = datetime.combine(expiry, time(9, 30), NY).astimezone(timezone.utc)
