@@ -68,6 +68,7 @@ def local_get(url: str) -> tuple[int | None, dict | None]:
     try:
         with urllib.request.urlopen(url, timeout=3) as r:
             value = json.load(r)
+            # Keep the HTTP status even when the JSON payload is not a status object.
             return r.status, value if isinstance(value, dict) else None
     except urllib.error.HTTPError as exc:
         return exc.code, None
