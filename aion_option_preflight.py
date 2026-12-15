@@ -99,6 +99,7 @@ def run_readonly_chart_probe(api: AlpacaPaper, symbol: str, now: datetime | None
             with urllib.request.urlopen(req, timeout=8) as response:
                 obj = json.load(response)
             bars = (obj.get("bars") or {}).get(symbol) or []
+            # Stop at the first usable trade-bar series; later intervals are fallbacks.
             if bars:
                 print(f"  PASS {label}: {len(bars)} bars, last {bars[-1].get('t', 'unknown')}")
                 print("  NOTE: Historical TRADE bars can lag by 15+ minutes; they are NOT order-entry quotes.")
