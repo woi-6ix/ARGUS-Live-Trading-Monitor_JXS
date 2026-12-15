@@ -38,6 +38,7 @@ def option_session(symbol: str, now: datetime | None = None) -> tuple[str, str |
     latest_entitled = n - timedelta(minutes=20)  # conservatively outside free-plan 15-min restriction
     # Limit the query to both the exchange session and the historical-data entitlement.
     capped = min(close, latest_entitled)
+    # Reject an empty or inverted time range before making the market-data request.
     if capped <= start:
         raise ValueError("Historical options data not available until at least 20 minutes after opening")
     return start.isoformat(), capped.isoformat()
