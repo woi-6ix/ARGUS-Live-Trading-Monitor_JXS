@@ -89,6 +89,7 @@ def run_readonly_chart_probe(api: AlpacaPaper, symbol: str, now: datetime | None
     for label, timeframe, finish in cases:
         params = {"symbols": symbol, "timeframe": timeframe, "start": start,
                   "sort": "asc", "limit": 1000}
+        # The final fallback omits end to test the provider's default historical range.
         if finish is not None:
             params["end"] = finish
         # Hard-coded MARKET-DATA HTTPS URL; GET only; paper trading host never called.
