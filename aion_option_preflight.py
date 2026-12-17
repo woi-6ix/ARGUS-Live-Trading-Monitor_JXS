@@ -171,6 +171,7 @@ def main() -> int:
             print("PRECHECK COMPLETE: Chart source responds. Continue verifying AION chart UI separately.")
         else:
             print("PRECHECK COMPLETE: Chart data needs attention; share status/message above, not keys.")
+        # The exit code reflects chart-data availability rather than every preceding diagnostic.
         return 0 if ok else 1
     except Exception as exc:
         # Never print raw HTTP response bodies or credentials.
