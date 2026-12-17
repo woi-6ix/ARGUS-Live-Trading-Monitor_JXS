@@ -151,6 +151,7 @@ def main() -> int:
     else:
         print("  CHECK KAIROS events: local receiver unavailable")
 
+    # Report arming state without invoking any control or state mutation.
     if armed():
         print("  WARNING: PAPER BOT IS ARMED. Disarm before further diagnostics or editing code.")
     else:
