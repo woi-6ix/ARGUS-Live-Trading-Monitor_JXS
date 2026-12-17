@@ -145,6 +145,7 @@ def main() -> int:
     if status == 200 and event_data:
         events = event_data.get("events") or []
         print(f"  KAIROS recent events: {len(events)}")
+        # Limit console detail to five records even when the receiver returns eight.
         for event in events[:5]:
             print("   ", event.get("received_at"), event.get("signal"), event.get("result"))
     else:
