@@ -76,6 +76,7 @@ def read_local_json(filename):
         if not path.is_file() or path.stat().st_size > 16_384:
             return {}
         value = json.loads(path.read_text(encoding="utf-8"))
+        # Status consumers expect an object; other JSON root types are treated as absent.
         return value if isinstance(value, dict) else {}
     except (OSError, UnicodeError, ValueError):
         return {}
