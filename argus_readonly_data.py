@@ -131,6 +131,7 @@ def health():
     sup_mode = str(supervisor.get("mode", "UNKNOWN"))
     # Do not report a worker PID from stale status or a non-running supervisor.
     worker_pid = supervisor.get("worker_pid") if sup_fresh and sup_mode == "RUNNING" else None
+    # A GET returning 405 at the webhook route confirms the gateway responds without submitting an alert.
     api = {
         "signal_receiver_8001": check_get(8001, "/health")["ok"],
         "tradingview_gateway_8002": check_get(8002, "/tv-webhook", expected=(405,))["ok"],
