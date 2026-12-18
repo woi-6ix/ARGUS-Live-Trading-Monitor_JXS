@@ -109,6 +109,7 @@ def _metrics(symbol, bars):
     ma20, ma50 = float(c.ewm(span=20, adjust=False).mean().iloc[-1]), float(c.ewm(span=50, adjust=False).mean().iloc[-1])
     rsi = _rsi(c)
     ret = c.pct_change().dropna()
+    # Annualize the latest 20 daily return observations using the 252-trading-day convention.
     vol = float(ret.tail(20).std() * np.sqrt(252) * 100) if len(ret) >= 20 else None
     rvol = (float(v.iloc[-1]) / float(v.iloc[-21:-1].mean())) if v is not None and len(v)>21 and v.iloc[-21:-1].mean()>0 else None
     trend = "BULLISH" if last>ma20>ma50 else "BEARISH" if last<ma20<ma50 else "MIXED"
