@@ -97,6 +97,7 @@ def check_get(port, path, expected=(200,)):
                 return {"ok": False, "reason": "Response too large"}
             return {"ok": response.status in expected, "http_status": response.status,
                     "raw": raw}
+    # Expected HTTP error statuses can still establish endpoint reachability.
     except HTTPError as exc:
         return {"ok": exc.code in expected, "http_status": exc.code}
     except (URLError, TimeoutError, OSError, ValueError):
