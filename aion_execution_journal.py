@@ -124,6 +124,7 @@ def summarize_fills(fills: list[dict[str, Any]]) -> dict[str, Any]:
                 unmatched_exit += remaining
             # Count closing fill records, not matched contracts or completed round trips.
             closings[mode] += 1
+    # Remaining FIFO lot quantities represent open contracts in the observed journal, not broker-confirmed balances.
     open_contracts = {m: sum(int(lot["qty"]) for (mode, _), lots in inventory.items() if mode == m for lot in lots) for m in ("PAPER", "LIVE")}
     return {"realized_pnl_usd": {mode: round(realized[mode], 2) for mode in realized},
             "close_fills": closings, "open_contracts": open_contracts,
