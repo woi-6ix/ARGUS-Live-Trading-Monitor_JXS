@@ -51,6 +51,7 @@ def age_seconds(timestamp):
 
 def read_rows(filename, sql, params=(), limit=MAX_ROWS):
     """Only constant file names and constant SELECT queries from this module."""
+    # Restrict the accepted query shape before opening the read-only database.
     if not sql.lstrip().upper().startswith("SELECT ") or ";" in sql:
         raise ValueError("Read-only SELECT queries only")
     path = ROOT / filename
