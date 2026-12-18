@@ -95,6 +95,7 @@ def snapshot():
         "health": {k: health.get(k) for k in ("service", "strategy", "mode", "broker_orders_enabled", "session_enforced")},
         "status": {k: status.get(k) for k in ("strategy", "intent_state", "signals_logged")},
         "events": events,
+        # Limit the UI payload to 100 fills; its summary uses the larger journal sample above.
         "fills": fills[:100],
         "fill_summary": fills_summary,
         "errors": errors,
