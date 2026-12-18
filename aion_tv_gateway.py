@@ -144,6 +144,7 @@ async def tradingview_webhook(request: Request):
         raise HTTPException(422, 'Unknown underlying strategy order action')
     d = get_emitted_at(obj.timenow)
     signal = translate_message(obj.order_message)
+    # Identical alert identity fields generate the same event ID for upstream deduplication.
     unique_source = '|'.join((obj.strategy, obj.ticker, obj.timeframe, obj.order_id,
                               obj.order_action, obj.order_message, obj.timenow))
     event_id = 'tvv5-' + hashlib.sha256(unique_source.encode('utf-8')).hexdigest()
