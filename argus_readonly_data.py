@@ -253,6 +253,7 @@ def research(symbol: str = "SPY"):
             permitted = ("symbol", "last", "date", "change_pct", "rsi_14", "ema20",
                          "ema50", "rvol", "realized_vol_20d_pct", "trend")
             screener = {k: vals[0][k] for k in permitted if k in vals[0]}
+    # Sentiment can be available independently of the screener response.
     sentiment = None
     if n["available"] and isinstance(n["value"], dict):
         v = n["value"]
