@@ -64,6 +64,7 @@ def read_rows(filename, sql, params=(), limit=MAX_ROWS):
             db.execute("PRAGMA query_only=ON")
             # Clamp the bound LIMIT parameter even when the caller requests more rows.
             rows = db.execute(sql, (*params, max(1, min(int(limit), MAX_ROWS)))).fetchall()
+        # A successful empty query is available but has no matching records.
         return {"available": True, "rows": [dict(x) for x in rows]}
     except (sqlite3.Error, OSError, ValueError):
         return {"available": False, "rows": [], "reason": "Database unavailable or schema mismatch"}
