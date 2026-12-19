@@ -151,6 +151,7 @@ def health():
             "configured_armed": cfg.get("armed") == "true",
             "effective_armed": effective_armed,
             "kill_switch": kill,
+            # Expose binding presence only; do not return the account identifier.
             "account_bound": bool(cfg.get("paper_account_id")),
             "worker_heartbeat_utc": cfg.get("last_heartbeat"),
             "worker_heartbeat_age_seconds": heartbeat_age,
