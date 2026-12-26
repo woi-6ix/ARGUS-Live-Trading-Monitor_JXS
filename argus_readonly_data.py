@@ -231,6 +231,7 @@ def backtests(limit: int = 10):
     if not isinstance(data, list):
         return {"available": False, "reason": "Unexpected run-list format", "runs": []}
     result = []
+    # This cap applies to inspected list entries before malformed rows are skipped.
     for item in data[:max(1, min(int(limit), 20))]:
         if not isinstance(item, dict):
             continue
