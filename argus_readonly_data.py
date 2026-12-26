@@ -125,6 +125,7 @@ def health():
                     "SELECT name, value FROM cfg WHERE name IN "
                     "('armed','armed_at','paper_account_id','last_heartbeat') LIMIT ?",
                     limit=8)
+    # An unavailable configuration read leaves the mapping empty and health cannot pass.
     cfg = {x["name"]: x["value"] for x in row["rows"]}
     kill = (ROOT / KILL_FILE).is_file()
     supervisor = read_local_json(SUPERVISOR_FILE)
