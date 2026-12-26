@@ -112,6 +112,7 @@ def get_json(port, path):
     if not status["ok"]:
         return {"available": False, "reason": status.get("reason", f"HTTP {status.get('http_status')}")}
     try:
+        # Reachability is not sufficient: consumers also require a decodable JSON response.
         value = json.loads(status.get("raw", b"").decode("utf-8"))
         return {"available": True, "value": value}
     except (ValueError, UnicodeError):
