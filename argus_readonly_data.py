@@ -61,6 +61,7 @@ def read_rows(filename, sql, params=(), limit=MAX_ROWS):
         # The file URI enforces read-only mode independently of the SQL guard.
         uri = path.resolve().as_uri() + "?mode=ro"
         with closing(sqlite3.connect(uri, uri=True, timeout=2)) as db:
+            # Named columns allow the returned records to remain self-describing.
             db.row_factory = sqlite3.Row
             db.execute("PRAGMA query_only=ON")
             # Clamp the bound LIMIT parameter even when the caller requests more rows.
