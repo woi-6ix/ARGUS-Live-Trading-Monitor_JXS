@@ -263,6 +263,7 @@ def research(symbol: str = "SPY"):
     if n["available"] and isinstance(n["value"], dict):
         v = n["value"]
         sentiment = {k: v.get(k) for k in ("average_compound", "label", "headline_count", "method")}
+        # Headline strings are external data; bound their count and length for display.
         sentiment["headline_titles_untrusted"] = [
             str(x.get("title", ""))[:170] for x in v.get("headlines", [])[:5]
             if isinstance(x, dict)
