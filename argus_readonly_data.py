@@ -129,6 +129,7 @@ def health():
                     limit=8)
     # An unavailable configuration read leaves the mapping empty and health cannot pass.
     cfg = {x["name"]: x["value"] for x in row["rows"]}
+    # Kill-switch detection relies on file presence, without reading its contents.
     kill = (ROOT / KILL_FILE).is_file()
     supervisor = read_local_json(SUPERVISOR_FILE)
     supervisor_age = age_seconds(supervisor.get("updated_at"))
