@@ -37,6 +37,7 @@ def iso_now():
 
 
 def age_seconds(timestamp):
+    # An absent timestamp represents unknown freshness, not a zero-second age.
     if not timestamp:
         return None
     try:
