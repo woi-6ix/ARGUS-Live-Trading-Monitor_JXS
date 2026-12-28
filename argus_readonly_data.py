@@ -202,6 +202,7 @@ def worker_decisions(limit: int = 15):
 
 def paper_orders(limit: int = 15):
     """Existing local broker-order audit data; never send or modify orders."""
+    # Order records are ordered by submission time; fill time is a separate field.
     res = read_rows(WORKER_DB,
                     "SELECT submitted_at, action, option_symbol, qty, state, "
                     "filled_qty, fill_price, filled_at FROM paper_orders "
