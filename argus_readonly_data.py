@@ -15,6 +15,7 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+# Resolve the data directory relative to this module, independent of the launch directory.
 ROOT = Path(__file__).resolve().parent
 WORKER_DB = "aion_alpaca_paper_algo.sqlite3"
 SIGNAL_DB = "aion_kairos_v5_signals.sqlite3"
