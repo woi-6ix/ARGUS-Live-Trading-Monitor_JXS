@@ -259,6 +259,7 @@ def research(symbol: str = "SPY"):
     if s["available"] and isinstance(s["value"], dict):
         vals = s["value"].get("rows", [])
         if isinstance(vals, list) and vals and isinstance(vals[0], dict):
+            # Project the first returned screener row onto a fixed set of display fields.
             permitted = ("symbol", "last", "date", "change_pct", "rsi_14", "ema20",
                          "ema50", "rvol", "realized_vol_20d_pct", "trend")
             screener = {k: vals[0][k] for k in permitted if k in vals[0]}
