@@ -267,6 +267,7 @@ def research(symbol: str = "SPY"):
     s = get_json(8501, f"/api/research/screener?tickers={symbol}")
     n = get_json(8501, f"/api/research/sentiment?symbol={symbol}")
     screener = None
+    # Leave the screener unset unless the response has the expected mapping structure.
     if s["available"] and isinstance(s["value"], dict):
         vals = s["value"].get("rows", [])
         if isinstance(vals, list) and vals and isinstance(vals[0], dict):
