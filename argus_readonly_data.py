@@ -122,6 +122,7 @@ def get_json(port, path):
     try:
         # Reachability is not sufficient: consumers also require a decodable JSON response.
         value = json.loads(status.get("raw", b"").decode("utf-8"))
+        # A successful JSON read may contain any JSON type; endpoint wrappers validate their own shapes.
         return {"available": True, "value": value}
     except (ValueError, UnicodeError):
         return {"available": False, "reason": "Unexpected local response"}
