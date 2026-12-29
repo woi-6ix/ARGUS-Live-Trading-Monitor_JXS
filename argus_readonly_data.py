@@ -41,6 +41,7 @@ def age_seconds(timestamp):
     if not timestamp:
         return None
     try:
+        # Accept ISO timestamps with a trailing Z by converting it to an explicit UTC offset.
         value = datetime.fromisoformat(str(timestamp).replace("Z", "+00:00"))
         # Reject ambiguous naive timestamps rather than assuming a local timezone.
         if value.tzinfo is None:
