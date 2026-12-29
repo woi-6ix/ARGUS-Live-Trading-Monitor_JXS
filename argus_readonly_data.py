@@ -68,6 +68,7 @@ def read_rows(filename, sql, params=(), limit=MAX_ROWS):
         with closing(sqlite3.connect(uri, uri=True, timeout=2)) as db:
             # Named columns allow the returned records to remain self-describing.
             db.row_factory = sqlite3.Row
+            # SQLite also enforces query-only mode on the connection itself.
             db.execute("PRAGMA query_only=ON")
             # Clamp the bound LIMIT parameter even when the caller requests more rows.
             rows = db.execute(sql, (*params, max(1, min(int(limit), MAX_ROWS)))).fetchall()
