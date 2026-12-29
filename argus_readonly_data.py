@@ -284,6 +284,7 @@ def research(symbol: str = "SPY"):
 
 def diagnostics():
     """Return all small core checks with no credentials, PII or raw log text."""
+    # Gather independent bounded snapshots; this is not an atomic observation across services.
     return {"health": health(), "signals": signal_log(6),
             "worker_decisions": worker_decisions(6), "paper_orders": paper_orders(6),
             "fills": fills(8)}
