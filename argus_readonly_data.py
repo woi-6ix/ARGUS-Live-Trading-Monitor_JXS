@@ -100,6 +100,7 @@ def check_get(port, path, expected=(200,)):
         method="GET",
     )
     try:
+        # Use a bounded network timeout for each loopback health request.
         with urlopen(req, timeout=3) as response:
             # Read one byte beyond the cap to distinguish an oversized body from an exact fit.
             raw = response.read(MAX_HTTP_BYTES + 1)
