@@ -139,6 +139,7 @@ def health():
     # Kill-switch detection relies on file presence, without reading its contents.
     kill = (ROOT / KILL_FILE).is_file()
     supervisor = read_local_json(SUPERVISOR_FILE)
+    # Derive ages from each producer's own timestamp rather than the diagnostic request time.
     supervisor_age = age_seconds(supervisor.get("updated_at"))
     heartbeat_age = age_seconds(cfg.get("last_heartbeat"))
     # Supervisor and worker heartbeat freshness are evaluated separately.
