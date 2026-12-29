@@ -156,6 +156,7 @@ def health():
         "tradingview_gateway_8002": check_get(8002, "/tv-webhook", expected=(405,))["ok"],
         "argus_dashboard_8501": check_get(8501, "/health")["ok"],
     }
+    # Overall health is conjunctive: any missing required service or worker condition prevents HEALTHY.
     return {
         "checked_at_utc": iso_now(),
         "status": "HEALTHY" if (all(api.values()) and effective_armed and
