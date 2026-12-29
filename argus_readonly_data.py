@@ -58,6 +58,7 @@ def read_rows(filename, sql, params=(), limit=MAX_ROWS):
     if not sql.lstrip().upper().startswith("SELECT ") or ";" in sql:
         raise ValueError("Read-only SELECT queries only")
     path = ROOT / filename
+    # Check file existence first so a missing database is reported without attempting to open it.
     if not path.is_file():
         return {"available": False, "rows": [], "reason": "Local database is absent"}
     try:
