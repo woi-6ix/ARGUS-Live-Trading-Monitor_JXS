@@ -251,6 +251,7 @@ def backtests(limit: int = 10):
 
 def research(symbol: str = "SPY"):
     """Current read-only watchlist metrics and headline sentiment; no trade signals."""
+    # Canonicalize the ticker before validation and insertion into the fixed query paths.
     symbol = symbol.strip().upper()
     if not ALLOWED_SYMBOL.fullmatch(symbol):
         return {"available": False, "reason": "Invalid ticker symbol"}
