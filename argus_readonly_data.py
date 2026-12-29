@@ -224,6 +224,7 @@ def paper_orders(limit: int = 15):
 
 def fills(limit: int = 25):
     """Broker-confirmed local fill journal, newest first; no account/order identifiers."""
+    # Read fills from the separate execution journal rather than the worker's order table.
     res = read_rows(JOURNAL_DB,
                     "SELECT filled_at, option_symbol, mode, action, contracts, "
                     "fill_price, fees_usd FROM option_fills "
