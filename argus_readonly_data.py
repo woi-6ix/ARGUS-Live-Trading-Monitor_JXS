@@ -151,6 +151,7 @@ def health():
     hb_fresh = heartbeat_age is not None and heartbeat_age <= FRESHNESS_SECONDS
     # The local kill switch overrides the stored armed flag in the health summary.
     effective_armed = cfg.get("armed") == "true" and not kill
+    # The mode string defaults to UNKNOWN if the status file omits the field.
     sup_mode = str(supervisor.get("mode", "UNKNOWN"))
     # Do not report a worker PID from stale status or a non-running supervisor.
     worker_pid = supervisor.get("worker_pid") if sup_fresh and sup_mode == "RUNNING" else None
