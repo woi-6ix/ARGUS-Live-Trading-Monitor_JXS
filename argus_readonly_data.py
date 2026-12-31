@@ -99,6 +99,7 @@ def read_local_json(filename):
 def check_get(port, path, expected=(200,)):
     """GET only, loopback only, finite response and timeout; no caller URLs."""
     # Each wrapper supplies a local service port and a predefined endpoint path.
+    # Construct the request with JSON accept headers and an explicit read-only client identity.
     req = Request(
         f"http://127.0.0.1:{port}{path}",
         headers={"Accept": "application/json", "User-Agent": "ARGUS-ReadOnly-MCP/1.0"},
