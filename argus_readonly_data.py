@@ -50,6 +50,7 @@ def age_seconds(timestamp):
             return None
         # Clamp negative ages to zero for timestamps slightly ahead of the local clock.
         return max(0, round((utc_now() - value.astimezone(timezone.utc)).total_seconds(), 1))
+    # Treat invalid or out-of-range timestamps as unknown freshness.
     except (TypeError, ValueError, OverflowError):
         return None
 
