@@ -120,6 +120,7 @@ def check_get(port, path, expected=(200,)):
 
 def get_json(port, path):
     status = check_get(port, path)
+    # Translate an unsuccessful HTTP check into an unavailable JSON result before decoding.
     if not status["ok"]:
         return {"available": False, "reason": status.get("reason", f"HTTP {status.get('http_status')}")}
     try:
