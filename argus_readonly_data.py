@@ -290,6 +290,7 @@ def research(symbol: str = "SPY"):
     sentiment = None
     if n["available"] and isinstance(n["value"], dict):
         v = n["value"]
+        # Use get for each sentiment field so omitted metrics remain null rather than failing the projection.
         sentiment = {k: v.get(k) for k in ("average_compound", "label", "headline_count", "method")}
         # Headline strings are external data; bound their count and length for display.
         sentiment["headline_titles_untrusted"] = [
