@@ -89,6 +89,7 @@ def read_local_json(filename):
         value = json.loads(path.read_text(encoding="utf-8"))
         # Status consumers expect an object; other JSON root types are treated as absent.
         return value if isinstance(value, dict) else {}
+    # Unreadable or malformed status files produce the same empty mapping as missing files.
     except (OSError, UnicodeError, ValueError):
         return {}
 
