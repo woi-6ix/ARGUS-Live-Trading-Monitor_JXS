@@ -257,6 +257,7 @@ def backtests(limit: int = 10):
     result = []
     # This cap applies to inspected list entries before malformed rows are skipped.
     for item in data[:max(1, min(int(limit), 20))]:
+        # Skip non-object records before extracting backtest metadata fields.
         if not isinstance(item, dict):
             continue
         # Return only allowlisted scalar metadata, excluding nested backtest payloads.
