@@ -22,6 +22,7 @@ SIGNAL_DB = "aion_kairos_v5_signals.sqlite3"
 JOURNAL_DB = "aion_execution_journal.sqlite3"
 SUPERVISOR_FILE = ".aion_paper_supervisor_status.json"
 KILL_FILE = "AION_PAPER_KILL_SWITCH.txt"
+# These caps bound returned SQL rows, HTTP payload size and acceptable status age independently.
 MAX_ROWS = 50
 MAX_HTTP_BYTES = 180_000
 FRESHNESS_SECONDS = 45
