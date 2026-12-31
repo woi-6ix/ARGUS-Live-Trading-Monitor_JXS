@@ -29,6 +29,7 @@ FRESHNESS_SECONDS = 45
 ALLOWED_SYMBOL = re.compile(r"^[A-Z][A-Z0-9.^-]{0,9}$")
 
 
+# Use a timezone-aware UTC clock to keep diagnostic timestamps comparable across services.
 def utc_now():
     return datetime.now(timezone.utc)
 
