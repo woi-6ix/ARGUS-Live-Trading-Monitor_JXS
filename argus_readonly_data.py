@@ -247,6 +247,7 @@ def backtests(limit: int = 10):
     if not response["available"]:
         return {"available": False, "reason": response["reason"], "runs": []}
     data = response["value"]
+    # A successful HTTP response is not sufficient; the backtest endpoint must return a list.
     if not isinstance(data, list):
         return {"available": False, "reason": "Unexpected run-list format", "runs": []}
     result = []
