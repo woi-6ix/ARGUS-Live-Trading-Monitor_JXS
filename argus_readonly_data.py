@@ -72,6 +72,7 @@ def read_rows(filename, sql, params=(), limit=MAX_ROWS):
             # SQLite also enforces query-only mode on the connection itself.
             db.execute("PRAGMA query_only=ON")
             # Clamp the bound LIMIT parameter even when the caller requests more rows.
+            # The caller's SQL reserves its final placeholder for the bounded row limit.
             rows = db.execute(sql, (*params, max(1, min(int(limit), MAX_ROWS)))).fetchall()
         # A successful empty query is available but has no matching records.
         return {"available": True, "rows": [dict(x) for x in rows]}
