@@ -117,6 +117,7 @@ def check_get(port, path, expected=(200,)):
     # Expected HTTP error statuses can still establish endpoint reachability.
     except HTTPError as exc:
         return {"ok": exc.code in expected, "http_status": exc.code}
+    # Transport failures return a generic diagnostic reason without exposing exception details.
     except (URLError, TimeoutError, OSError, ValueError):
         return {"ok": False, "reason": "Local endpoint unavailable"}
 
