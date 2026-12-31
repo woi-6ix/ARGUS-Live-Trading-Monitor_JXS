@@ -291,6 +291,7 @@ def research(symbol: str = "SPY"):
             str(x.get("title", ""))[:170] for x in v.get("headlines", [])[:5]
             if isinstance(x, dict)
         ]
+    # Report endpoint transport or decode failures alongside independently available research fields.
     return {"checked_at_utc": iso_now(), "symbol": symbol,
             "screener": screener, "sentiment": sentiment,
             "source": "ARGUS read-only Yahoo daily data / VADER news research; not FinBERT or execution data",
