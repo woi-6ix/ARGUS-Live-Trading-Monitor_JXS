@@ -26,6 +26,7 @@ KILL_FILE = "AION_PAPER_KILL_SWITCH.txt"
 MAX_ROWS = 50
 MAX_HTTP_BYTES = 180_000
 FRESHNESS_SECONDS = 45
+# Require an initial uppercase letter and allow digits, dots, carets and hyphens in the remaining characters.
 ALLOWED_SYMBOL = re.compile(r"^[A-Z][A-Z0-9.^-]{0,9}$")
 
 
