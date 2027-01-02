@@ -271,6 +271,7 @@ def backtests(limit: int = 10):
                 "source", "created_at", "trades", "total_pnl", "win_rate")
         result.append({key: item[key] for key in keys if key in item and
                        isinstance(item[key], (str, int, float, bool, type(None)))})
+    # Availability describes successful retrieval and list validation even when no records survive filtering.
     return {"available": True, "runs": result, "checked_at_utc": iso_now()}
 
 
