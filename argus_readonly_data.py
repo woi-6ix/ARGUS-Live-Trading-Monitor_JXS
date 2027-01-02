@@ -120,6 +120,7 @@ def check_get(port, path, expected=(200,)):
                     "raw": raw}
     # Expected HTTP error statuses can still establish endpoint reachability.
     except HTTPError as exc:
+        # An HTTP error response supplies a status code but no response body to downstream JSON readers.
         return {"ok": exc.code in expected, "http_status": exc.code}
     # Transport failures return a generic diagnostic reason without exposing exception details.
     except (URLError, TimeoutError, OSError, ValueError):
