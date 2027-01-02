@@ -70,6 +70,7 @@ def read_rows(filename, sql, params=(), limit=MAX_ROWS):
         # The file URI enforces read-only mode independently of the SQL guard.
         uri = path.resolve().as_uri() + "?mode=ro"
         # Close the connection on exit even if the bounded read raises an exception.
+        # The SQLite connect timeout bounds lock waiting during diagnostic reads.
         with closing(sqlite3.connect(uri, uri=True, timeout=2)) as db:
             # Named columns allow the returned records to remain self-describing.
             db.row_factory = sqlite3.Row
