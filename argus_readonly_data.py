@@ -202,6 +202,7 @@ def health():
 def signal_log(limit: int = 15):
     """Received signal actions and outcomes (no raw payloads or webhook secrets)."""
     # This history reflects received events, which need not correspond to executed orders.
+    # Read the most recent received events first with a parameterized row limit.
     res = read_rows(SIGNAL_DB,
                     "SELECT received_at, strategy, symbol, signal, result, intent_state "
                     "FROM events ORDER BY received_at DESC LIMIT ?",
