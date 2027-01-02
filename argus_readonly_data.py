@@ -291,6 +291,7 @@ def research(symbol: str = "SPY"):
     # Leave the screener unset unless the response has the expected mapping structure.
     if s["available"] and isinstance(s["value"], dict):
         vals = s["value"].get("rows", [])
+        # The screener is a single-symbol view of the first returned row, not a watchlist aggregate.
         if isinstance(vals, list) and vals and isinstance(vals[0], dict):
             # Project the first returned screener row onto a fixed set of display fields.
             permitted = ("symbol", "last", "date", "change_pct", "rsi_14", "ema20",
