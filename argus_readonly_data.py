@@ -35,6 +35,7 @@ def utc_now():
     return datetime.now(timezone.utc)
 
 
+# Serialize the UTC clock with its explicit offset for consumers of the status payload.
 def iso_now():
     return utc_now().isoformat()
 
