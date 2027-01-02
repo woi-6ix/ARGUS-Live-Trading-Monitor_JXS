@@ -208,6 +208,7 @@ def signal_log(limit: int = 15):
                     "SELECT received_at, strategy, symbol, signal, result, intent_state "
                     "FROM events ORDER BY received_at DESC LIMIT ?",
                     limit=limit)
+    # The check timestamp denotes retrieval time, not the time of the newest received event.
     return {"checked_at_utc": iso_now(), "available": res["available"],
             "events": res["rows"], "reason": res.get("reason")}
 
