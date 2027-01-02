@@ -81,6 +81,7 @@ def read_rows(filename, sql, params=(), limit=MAX_ROWS):
             rows = db.execute(sql, (*params, max(1, min(int(limit), MAX_ROWS)))).fetchall()
         # A successful empty query is available but has no matching records.
         return {"available": True, "rows": [dict(x) for x in rows]}
+    # Database errors are reported as unavailable rather than returned as empty successful reads.
     except (sqlite3.Error, OSError, ValueError):
         return {"available": False, "rows": [], "reason": "Database unavailable or schema mismatch"}
 
